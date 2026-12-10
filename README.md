@@ -123,6 +123,16 @@ Even after stripping every unnecessary userland abstraction down to ~125–185 l
 
 ---
 
+## Releases
+
+Releases are automated via [`release-please`](.github/workflows/release.yml) using [Conventional Commits](https://www.conventionalcommits.org/):
+
+- Merging `feat:`, `fix:`, `perf:`, or `refactor:` commits into `main` opens/updates a Release PR bumping `package.json` and `CHANGELOG.md`.
+- Merging the Release PR creates the `vX.Y.Z` tag and GitHub Release.
+- To auto-deploy tagged releases to Cloudflare Workers, set repository variable `CLOUDFLARE_DEPLOY=true` along with secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+---
+
 ## Further Reading
 
 See [`docs/research.md`](./docs/research.md) for the full academic lineage (_H-Store_, _Reactors_, _Orleans_, _Slicer_, _Calvin_, _Snapper_, _HDCC_, _Percolator_, _Netherite_, _Boki_), alternative Cloudflare storage architectures (Coarse-Grained 10 GB DOs, Facets, Workflows + Saga Rollbacks, D1 Read Replication, Pipelines → R2 Iceberg), and the simplification audit that led to this design.

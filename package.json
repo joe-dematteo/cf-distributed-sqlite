@@ -1,6 +1,13 @@
 {
 	"name": "cf-distributed-sqlite",
+	"version": "0.1.0",
 	"private": true,
+	"description": "Percolator and simplified ParCor (Calvin) cross-shard transactions on Cloudflare SQLite Durable Objects",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/joe-dematteo/cf-distributed-sqlite.git"
+	},
 	"type": "module",
 	"scripts": {
 		"dev": "cf dev",
