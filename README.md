@@ -49,7 +49,7 @@ Deadlocks are impossible by construction: every wait edge points strictly from a
 
 ## Quick Start
 
-Requires [Cloudflare `cf` CLI](https://developers.cloudflare.com/) and [Bun](https://bun.sh/) (or Node 22/24/26).
+Requires [Cloudflare `cf` CLI](https://developers.cloudflare.com/) and [Bun](https://bun.sh/) (or Node 24/26 LTS).
 
 ```bash
 bun install

@@ -107,7 +107,7 @@ describe("Implementation 2: Simplified ParCor (Calvin)", () => {
 			);
 			state.storage.kv.put(`w:${buyerId}`, 1);
 			state.storage.kv.put(`i:${skuId}`, 1);
-			await state.storage.setAlarm(Date.now() + 10);
+			await state.storage.setAlarm(Date.now() + 60_000);
 		});
 
 		// Wallet prepared, Inventory untouched, then evict everything
