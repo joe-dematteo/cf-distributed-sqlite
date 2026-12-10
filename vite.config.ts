@@ -4,7 +4,10 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
 	plugins: [cloudflare()],
-	fmt: { useTabs: true },
+	fmt: {
+		useTabs: true,
+		ignorePatterns: ["CHANGELOG.md"],
+	},
 	lint: {
 		extends: [cloudflareLint],
 		env: cloudflareLint.env,
