@@ -47,7 +47,9 @@ export class PercolatorWallet extends DurableObject {
 			const existing = this.sql
 				.exec<{ status: TxStatus }>(`SELECT status FROM _tx WHERE tx_id = ?`, txId)
 				.toArray()[0];
-			if (existing) return existing.status;
+			if (existing) {
+				return existing.status;
+			}
 
 			const debit = this.sql.exec(
 				`UPDATE wallet SET balance = balance - ? WHERE id = 1 AND balance >= ?`,
@@ -66,7 +68,9 @@ export class PercolatorWallet extends DurableObject {
 			const existing = this.sql
 				.exec<{ status: TxStatus }>(`SELECT status FROM _tx WHERE tx_id = ?`, txId)
 				.toArray()[0];
-			if (existing) return existing.status;
+			if (existing) {
+				return existing.status;
+			}
 
 			this.sql.exec(`INSERT INTO _tx (tx_id, status) VALUES (?, 'ABORTED')`, txId);
 			return "ABORTED";

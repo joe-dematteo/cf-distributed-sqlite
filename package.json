@@ -10,6 +10,7 @@
 	},
 	"type": "module",
 	"scripts": {
+		"prepare": "vp hooks enable",
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
@@ -20,19 +21,20 @@
 		"bench": "bun bench/run.ts"
 	},
 	"dependencies": {
-		"hono": "^4.12.0"
+		"hono": "^5.0.0"
 	},
 	"devDependencies": {
-		"@cloudflare/vite-plugin": "^2.0.0-rc.0",
-		"@cloudflare/vitest-plugin": "^1.8.3",
-		"cf": "^1.0.0-rc.9",
+		"@cloudflare/oxlint-config": "^0.2.0",
+		"@cloudflare/vite-plugin": "^2.0.1",
+		"@cloudflare/vitest-plugin": "^1.11.1",
+		"cf": "^1.0.0",
 		"typescript": "^7.0.2",
-		"vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
-		"vite-plus": "1.4.0",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+		"vite-plus": "1.10.0",
 		"vitest": "5.0.5"
 	},
 	"overrides": {
-		"vite": "npm:@voidzero-dev/vite-plus-core@1.4.0",
+		"vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
 		"vitest": "5.0.5"
 	},
 	"engines": {

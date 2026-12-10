@@ -49,7 +49,9 @@ export class ParcorSequencer extends DurableObject {
 				req.idempotencyKey,
 			)
 			.toArray()[0];
-		if (existing) return { txId: existing.tx_id, status: existing.status };
+		if (existing) {
+			return { txId: existing.tx_id, status: existing.status };
+		}
 
 		const row = this.ctx.storage.transactionSync((): TxRow => {
 			const buyerPrev = this.kv.get<number>(`w:${req.buyerId}`) ?? 0;

@@ -56,7 +56,9 @@ export class ParcorInventory extends DurableObject {
 				return existing.status === "READY" || existing.status === "COMMITTED" ? "READY" : "REJECT";
 			}
 
-			if (expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) return "GAP";
+			if (expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) {
+				return "GAP";
+			}
 
 			const res = this.sql.exec(
 				`UPDATE inventory SET reserved = reserved + ? WHERE id = 1 AND (stock - reserved) >= ?`,
@@ -78,8 +80,12 @@ export class ParcorInventory extends DurableObject {
 			const row = this.sql
 				.exec<{ status: string; qty: number }>(`SELECT status, qty FROM _tx WHERE tx_id = ?`, txId)
 				.toArray()[0];
-			if (row?.status === "COMMITTED" || row?.status === "ABORTED") return "APPLIED";
-			if (!row || expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) return "GAP";
+			if (row?.status === "COMMITTED" || row?.status === "ABORTED") {
+				return "APPLIED";
+			}
+			if (!row || expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) {
+				return "GAP";
+			}
 
 			if (outcome === "COMMITTED") {
 				this.sql.exec(

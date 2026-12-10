@@ -10,19 +10,23 @@ interface BenchResult {
 	serverP95: number;
 }
 
-function percentile(sorted: number[], p: number): number {
+function percentile(sorted: Array<number>, p: number): number {
 	const idx = Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length));
 	return Number(sorted[idx].toFixed(2));
 }
 
-function parseServerTiming(header: string | null): Record<string, number> {
-	const out: Record<string, number> = {};
-	if (!header) return out;
+function parseServerTiming(header: string | null): Map<string, number> {
+	const out = new Map<string, number>();
+	if (!header) {
+		return out;
+	}
 	for (const part of header.split(",")) {
 		const tokens = part.trim().split(";");
 		const name = tokens[0]?.trim();
 		const dur = tokens.find((t) => t.trim().startsWith("dur="));
-		if (name && dur) out[name] = Number(dur.trim().slice(4));
+		if (name && dur) {
+			out.set(name, Number(dur.trim().slice(4)));
+		}
 	}
 	return out;
 }
@@ -32,10 +36,12 @@ async function measure(
 	n: number,
 	fn: (i: number) => Promise<Response>,
 ): Promise<BenchResult> {
-	for (let i = 0; i < 5; i++) await (await fn(i)).arrayBuffer();
+	for (let i = 0; i < 5; i++) {
+		await (await fn(i)).arrayBuffer();
+	}
 
-	const clientTimes: number[] = [];
-	const serverTimes: number[] = [];
+	const clientTimes: Array<number> = [];
+	const serverTimes: Array<number> = [];
 
 	for (let i = 0; i < n; i++) {
 		const t0 = performance.now();
@@ -48,7 +54,7 @@ async function measure(
 		}
 
 		const timing = parseServerTiming(res.headers.get("server-timing"));
-		serverTimes.push(timing.total ?? timing.do_rpc ?? timing.seq_rpc ?? 0);
+		serverTimes.push(timing.get("total") ?? timing.get("do_rpc") ?? timing.get("seq_rpc") ?? 0);
 	}
 
 	clientTimes.sort((a, b) => a - b);
@@ -95,7 +101,7 @@ await Promise.all([
 	}),
 ]);
 
-const results: BenchResult[] = [
+const results: Array<BenchResult> = [
 	await measure("1. Single-shard DO write (sync SQLite)", samples, () =>
 		fetch(`${base}/percolator/wallets/bench-buyer/deposit`, {
 			method: "POST",

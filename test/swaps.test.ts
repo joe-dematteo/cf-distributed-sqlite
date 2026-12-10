@@ -7,7 +7,7 @@ describe("Implementation 1: Percolator (Primary-Shard)", () => {
 		const buyer = exports.PercolatorWallet.getByName("p-buyer-race");
 		const sku = exports.PercolatorInventory.getByName("p-sku-race");
 
-		await buyer.deposit(1_000);
+		await buyer.deposit(1000);
 		await sku.restock(5);
 
 		// Phase 1 places a durable reservation pointing back to Primary
@@ -36,13 +36,13 @@ describe("Implementation 1: Percolator (Primary-Shard)", () => {
 			500,
 		);
 		expect(lateOutcome).toBe("ABORTED");
-		expect(await exports.PercolatorWallet.getByName("p-buyer-race").getBalance()).toBe(1_000);
+		expect(await exports.PercolatorWallet.getByName("p-buyer-race").getBalance()).toBe(1000);
 	});
 
 	it("conserves cash and stock under concurrent contested swaps", async () => {
 		const buyers = ["pb1", "pb2", "pb3"];
 		const skus = ["ps1", "ps2"];
-		const initCash = 1_000;
+		const initCash = 1000;
 		const initStock = 10;
 		const price = 300;
 
@@ -65,7 +65,7 @@ describe("Implementation 1: Percolator (Primary-Shard)", () => {
 							price,
 						}),
 					})
-					.then((r) => r.json() as Promise<{ status: string }>),
+					.then((r) => r.json<{ status: string }>()),
 			),
 		);
 
@@ -94,7 +94,7 @@ describe("Implementation 2: Simplified ParCor (Calvin)", () => {
 		const skuId = "c-sku-crash";
 		const seq = exports.ParcorSequencer.getByName("cluster:crash");
 
-		await exports.ParcorWallet.getByName(buyerId).deposit(1_000);
+		await exports.ParcorWallet.getByName(buyerId).deposit(1000);
 		await exports.ParcorInventory.getByName(skuId).restock(5);
 
 		// Inject a PENDING tx directly into SequencerDO + prepare only the wallet shard (simulating crash)
@@ -135,7 +135,7 @@ describe("Implementation 2: Simplified ParCor (Calvin)", () => {
 	it("conserves cash and stock across 30 overlapping swaps with zero deadlocks or leaked reservations", async () => {
 		const buyers = ["cb1", "cb2", "cb3"];
 		const skus = ["cs1", "cs2"];
-		const initCash = 1_000;
+		const initCash = 1000;
 		const initStock = 10;
 		const price = 300;
 		const cluster = "cluster:stress";

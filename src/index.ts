@@ -70,7 +70,9 @@ app.post("/percolator/swaps", async (c) => {
 	const wallet = exports.PercolatorWallet.getByName(buyerId);
 
 	const reserved = await wrapTime(c, "reserve", inventory.reserve(txId, buyerId, qty));
-	if (!reserved) return c.json({ txId, status: "ABORTED", reason: "OUT_OF_STOCK" }, 409);
+	if (!reserved) {
+		return c.json({ txId, status: "ABORTED", reason: "OUT_OF_STOCK" }, 409);
+	}
 
 	const outcome = await wrapTime(c, "commit", wallet.commitSwap(txId, price));
 	await wrapTime(c, "finalize", inventory.finalize(txId, outcome));

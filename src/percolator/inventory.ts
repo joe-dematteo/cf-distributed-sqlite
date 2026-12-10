@@ -1,7 +1,7 @@
 import { DurableObject, exports } from "cloudflare:workers";
 import type { TxStatus } from "./wallet.ts";
 
-const RESERVATION_TTL_MS = 5_000;
+const RESERVATION_TTL_MS = 5000;
 
 export class PercolatorInventory extends DurableObject {
 	private readonly sql = this.ctx.storage.sql;
@@ -57,14 +57,18 @@ export class PercolatorInventory extends DurableObject {
 			const existing = this.sql
 				.exec<{ status: string }>(`SELECT status FROM _tx WHERE tx_id = ?`, txId)
 				.toArray()[0];
-			if (existing) return existing.status !== "ABORTED";
+			if (existing) {
+				return existing.status !== "ABORTED";
+			}
 
 			const res = this.sql.exec(
 				`UPDATE inventory SET reserved = reserved + ? WHERE id = 1 AND (stock - reserved) >= ?`,
 				qty,
 				qty,
 			);
-			if (res.rowsWritten === 0) return false;
+			if (res.rowsWritten === 0) {
+				return false;
+			}
 
 			this.sql.exec(
 				`INSERT INTO _tx (tx_id, primary_id, qty, status, expires_at) VALUES (?, ?, ?, 'RESERVED', ?)`,
@@ -91,7 +95,9 @@ export class PercolatorInventory extends DurableObject {
 			const row = this.sql
 				.exec<{ qty: number; status: string }>(`SELECT qty, status FROM _tx WHERE tx_id = ?`, txId)
 				.toArray()[0];
-			if (!row || row.status !== "RESERVED") return;
+			if (!row || row.status !== "RESERVED") {
+				return;
+			}
 
 			if (outcome === "COMMITTED") {
 				this.sql.exec(

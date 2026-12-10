@@ -58,7 +58,9 @@ export class ParcorWallet extends DurableObject {
 				return existing.status === "READY" || existing.status === "COMMITTED" ? "READY" : "REJECT";
 			}
 
-			if (expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) return "GAP";
+			if (expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) {
+				return "GAP";
+			}
 
 			const res = this.sql.exec(
 				`UPDATE wallet SET reserved = reserved + ? WHERE id = 1 AND (balance - reserved) >= ?`,
@@ -87,8 +89,12 @@ export class ParcorWallet extends DurableObject {
 					txId,
 				)
 				.toArray()[0];
-			if (row?.status === "COMMITTED" || row?.status === "ABORTED") return "APPLIED";
-			if (!row || expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) return "GAP";
+			if (row?.status === "COMMITTED" || row?.status === "ABORTED") {
+				return "APPLIED";
+			}
+			if (!row || expectedPrev !== (this.kv.get<number>("last_tx") ?? 0)) {
+				return "GAP";
+			}
 
 			if (outcome === "COMMITTED") {
 				this.sql.exec(
