@@ -1,6 +1,6 @@
 {
 	"name": "cf-distributed-sqlite",
-	"version": "0.1.0",
+	"version": "0.0.0",
 	"private": true,
 	"description": "Percolator and simplified ParCor (Calvin) cross-shard transactions on Cloudflare SQLite Durable Objects",
 	"license": "MIT",
